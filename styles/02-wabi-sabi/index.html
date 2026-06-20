@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>間 — 天気 · a quiet sky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Serif+SC:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --washi:#f3efe6; --washi2:#ebe5d8; --sumi:#23211c; --soft:#6b665b; --faint:#a39c8c;
+  --clay:#9c6b4f; --indigo:#3b4a5a; --line:#d4cdbd; --accent:var(--clay);
+  --serif:"Noto Serif","Noto Serif SC","Songti SC",Georgia,serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:var(--serif);background:#e7e1d4;color:var(--sumi);font-weight:400;
+  -webkit-font-smoothing:antialiased;display:flex;justify-content:center;min-height:100%}
+.app{width:100%;max-width:460px;min-height:100vh;position:relative;overflow:hidden;
+  background:var(--washi);transition:background .9s ease,color .9s ease;
+  background-image:radial-gradient(rgba(120,110,90,.04) 1px,transparent 1px);background-size:5px 5px}
+/* condition tones — quiet shifts in the washi + accent */
+.app[data-cond="rain"],.app[data-cond="drizzle"]{background-color:#e6e6e2;--accent:var(--indigo)}
+.app[data-cond="thunderstorm"]{background-color:#dcdcdb;--accent:var(--indigo)}
+.app[data-cond="snow"]{background-color:#f6f4ee}
+.app[data-cond="fog"]{background-color:#e8e6df}
+.app[data-cond="overcast"],.app[data-cond="cloudy"]{background-color:#e8e4da}
+.app[data-cond="windy"]{background-color:#ede8dc}
+.app[data-night="1"]{background-color:#cfc9bb;--accent:var(--indigo);color:#2a2822}
+.app[data-cond="fog"]::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
+  background:radial-gradient(130% 80% at 50% 40%,rgba(243,239,230,.7),transparent 70%)}
+
+.fx{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.ln{position:absolute;top:-12%;width:1px;height:54px;background:linear-gradient(180deg,transparent,rgba(59,74,90,.4));animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(130vh)}}
+.sp{position:absolute;top:-6%;width:4px;height:4px;border-radius:50%;background:rgba(120,116,104,.5);animation:drift linear infinite}
+@keyframes drift{to{transform:translate(10px,120vh)}}
+
+main{position:relative;z-index:5;padding:0 0 60px}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:30px 28px 6px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand .e{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--sumi);border-right-color:transparent;transform:rotate(-30deg)}
+.brand b{font-weight:400;letter-spacing:.5em;font-size:15px}
+.brand b small{display:block;letter-spacing:.3em;font-size:9px;color:var(--soft);margin-top:3px}
+.unit{display:flex;gap:14px}
+.unit button{background:none;border:none;font-family:var(--serif);color:var(--faint);font-size:13px;letter-spacing:.1em;cursor:pointer;font-weight:300}
+.unit button.on{color:var(--sumi);border-bottom:1px solid var(--accent)}
+.tabs{display:flex;overflow-x:auto;padding:14px 28px 2px;gap:22px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;background:none;border:none;font-family:var(--serif);font-weight:300;font-size:13px;letter-spacing:.14em;color:var(--faint);cursor:pointer;padding:4px 0 10px;position:relative;white-space:nowrap;transition:color .3s}
+.tab:hover{color:var(--sumi)}
+.tab.on{color:var(--sumi)}
+.tab.on::after{content:"";position:absolute;left:50%;bottom:0;width:4px;height:4px;background:var(--accent);border-radius:50%;transform:translateX(-50%)}
+
+.now{padding:50px 30px 20px;position:relative}
+.now .mark{position:absolute;right:26px;top:22px;width:96px;height:96px;opacity:.9}
+.now .loc{font-size:15px;letter-spacing:.42em;font-weight:400}
+.now .reg{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--faint);margin-top:10px}
+.now .temp{font-weight:200;font-size:118px;line-height:1;letter-spacing:.01em;margin:30px 0 4px}
+.now .temp sup{font-size:34px;font-weight:200;vertical-align:top;color:var(--soft)}
+.now .cond{font-size:14px;letter-spacing:.22em;color:var(--soft)}
+.now .cond .jp{color:var(--accent)}
+.now .hl{margin-top:18px;font-size:12px;letter-spacing:.14em;color:var(--faint)}
+.now .hl b{color:var(--sumi);font-weight:400}
+.now .sum{margin-top:30px;font-weight:300;font-size:15px;line-height:1.9;color:var(--soft);max-width:30ch}
+
+.metrics{display:flex;gap:0;margin:34px 30px 0;border-top:1px solid var(--line);padding-top:22px}
+.metrics div{flex:1}
+.metrics .k{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--faint)}
+.metrics .v{font-weight:300;font-size:26px;margin-top:8px}
+.metrics .v span{font-size:13px;color:var(--soft)}
+
+.sect{padding:46px 30px 0}
+.sect-h{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--faint);margin-bottom:22px;display:flex;justify-content:space-between}
+.hours{display:flex;overflow-x:auto;gap:0;margin:0 -30px;padding:0 30px 6px;scrollbar-width:none}
+.hours::-webkit-scrollbar{display:none}
+.hour{flex:none;width:60px;text-align:center;padding:6px 0}
+.hour .ht{font-size:11px;color:var(--faint);font-weight:300}
+.hour .hi{width:24px;height:24px;margin:14px auto 12px;opacity:.85}
+.hour .hv{font-weight:300;font-size:20px}
+.hour .hp{font-size:9px;color:var(--accent);margin-top:8px;min-height:12px;letter-spacing:.04em}
+
+.week{padding-top:4px}
+.day{display:grid;grid-template-columns:50px 26px 1fr auto;gap:16px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+.day:first-child{border-top:none}
+.day .dn{font-size:14px;letter-spacing:.1em}
+.day .di{width:22px;height:22px;opacity:.85}
+.day .rng{position:relative;height:2px;background:var(--line)}
+.day .rng i{position:absolute;height:100%;background:var(--accent);opacity:.8}
+.day .dt{font-weight:300;font-size:15px;white-space:nowrap}
+.day .dt span{color:var(--faint)}
+
+.foot{padding:40px 30px 0;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--faint);text-align:center}
+
+svg.ic{display:block;width:100%;height:100%}
+svg.ic *{stroke:var(--sumi);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+svg.ic .ink{fill:var(--sumi);stroke:none}
+svg.ic .acc{stroke:var(--accent)}
+</style>
+</head>
+<body>
+<div class="app" id="app" data-cond="clear" data-night="0">
+  <div class="fx" id="fx"></div>
+  <main>
+    <div class="bar">
+      <div class="brand"><span class="e"></span><b>間<small>天気 · TENKI</small></b></div>
+      <div class="unit"><button id="uC" class="on">°C</button><button id="uF">°F</button></div>
+    </div>
+    <div class="tabs" id="tabs"></div>
+
+    <section class="now">
+      <div class="mark" id="mark"></div>
+      <div class="loc" id="loc">—</div>
+      <div class="reg" id="reg">—</div>
+      <div class="temp" id="temp">0<sup>°</sup></div>
+      <div class="cond" id="cond">—</div>
+      <div class="hl">最高 <b id="hi">0°</b> &nbsp; 最低 <b id="lo">0°</b> &nbsp; 体感 <b id="feels">0°</b></div>
+      <div class="sum" id="sum">—</div>
+      <div class="metrics">
+        <div><div class="k">湿度 Humidity</div><div class="v" id="hum">0<span>%</span></div></div>
+        <div><div class="k">風 Wind</div><div class="v" id="wind">0<span> km/h</span></div></div>
+        <div><div class="k">時刻 Local</div><div class="v" id="time">—</div></div>
+      </div>
+    </section>
+
+    <div class="sect">
+      <div class="sect-h"><span>二十四時間 · Next 24h</span><span id="hRange">—</span></div>
+      <div class="hours" id="hours"></div>
+    </div>
+
+    <div class="sect">
+      <div class="sect-h"><span>七日 · Seven days</span><span></span></div>
+      <div class="week" id="week"></div>
+    </div>
+
+    <div class="foot">Mock data · 侘寂 Wabi-sabi · No.02</div>
+  </main>
+</div>
+
+<script src="../../data/weather.js"></script>
+<script>
+(function(){
+  "use strict";
+  var W=window.WEATHER, LOC=W.locations, state={city:0,unit:"C"};
+  var $=function(s){return document.querySelector(s)};
+  var app=$("#app"), fx=$("#fx");
+  var JP={clear:"晴",  "partly-cloudy":"薄曇",cloudy:"曇",overcast:"曇天",fog:"霧",
+          drizzle:"小雨",rain:"雨",thunderstorm:"雷雨",snow:"雪",windy:"風"};
+  function conv(c){return state.unit==="C"?Math.round(c):Math.round(c*9/5+32)}
+  function deg(c){return conv(c)+"°"}
+
+  function icon(cond,night,big){
+    var s='<svg class="ic" viewBox="0 0 32 32">';
+    var sun=night
+      ? '<path class="acc" d="M20 9a8 8 0 1 0 3 9 6.5 6.5 0 0 1-3-9z"/>'
+      : '<circle class="acc" cx="16" cy="15" r="6"/>';
+    var cloud='<path d="M9 22c-3 0-4-2.4-3.6-4.3C5.8 15.4 8 14.6 9.2 15A6 6 0 0 1 21 14c2.6-.4 4.6 1.4 4.6 3.8 0 2.4-2 4.2-4.6 4.2z"/>';
+    var map={
+      "clear":sun,
+      "partly-cloudy":(night?sun:'<circle class="acc" cx="11" cy="11" r="4.5"/>')+cloud,
+      "cloudy":cloud,
+      "overcast":cloud+'<path d="M8 26h15" opacity=".4"/>',
+      "fog":'<path d="M7 12c3-1 7 1 10 0s5-1 8 0"/><path d="M5 18c4-1 7 1 11 0s6-1 11 0"/><path d="M8 24c3-1 6 1 9 0s4-1 7 0"/>',
+      "drizzle":cloud+'<path class="acc" d="M12 24l-1 4"/><path class="acc" d="M20 24l-1 4"/>',
+      "rain":cloud+'<path class="acc" d="M11 24l-2 5"/><path class="acc" d="M16 24l-2 5"/><path class="acc" d="M21 24l-2 5"/>',
+      "thunderstorm":cloud+'<path class="ink acc" d="M16 23l-3 5h2.6l-2 4 5-6h-2.6l1.6-3z"/>',
+      "snow":cloud+'<circle class="ink" cx="11" cy="27" r="1.1"/><circle class="ink" cx="16" cy="29" r="1.1"/><circle class="ink" cx="21" cy="27" r="1.1"/>',
+      "windy":'<path d="M4 13c5 0 12 1 14-1s0-5-3-4"/><path d="M4 19c6 0 16 1 18-1s0-5-3-4"/>'
+    };
+    return s+(map[cond]||cloud)+'</svg>';
+  }
+
+  function buildTabs(){
+    var t=$("#tabs");t.innerHTML="";
+    LOC.forEach(function(l,i){
+      var b=document.createElement("button");b.className="tab"+(i===state.city?" on":"");
+      b.textContent=l.name;b.onclick=function(){state.city=i;render();};t.appendChild(b);
+    });
+  }
+  function render(){
+    buildTabs();
+    var L=LOC[state.city], c=L.current;
+    app.setAttribute("data-cond",c.cond);app.setAttribute("data-night",L.isNight?"1":"0");
+    $("#mark").innerHTML=icon(c.cond,L.isNight,true);
+    $("#loc").textContent=L.name;$("#reg").textContent=L.region;
+    $("#temp").innerHTML=conv(c.temp)+'<sup>°</sup>';
+    $("#cond").innerHTML='<span class="jp">'+(JP[c.cond]||"")+'</span>　'+c.cond.replace("-"," ");
+    $("#hi").textContent=deg(c.hi);$("#lo").textContent=deg(c.lo);$("#feels").textContent=deg(c.feels);
+    $("#sum").textContent=c.summary;
+    $("#hum").innerHTML=c.humidity+'<span>%</span>';$("#wind").innerHTML=c.wind+'<span> km/h</span>';$("#time").textContent=c.localtime;
+    var H=$("#hours");H.innerHTML="";var show=L.hourly.slice(0,24);
+    show.forEach(function(h){
+      var d=document.createElement("div");d.className="hour";
+      d.innerHTML='<div class="ht">'+h.t.slice(0,2)+'</div><div class="hi">'+icon(h.cond,h.night)+'</div><div class="hv">'+conv(h.temp)+'</div><div class="hp">'+(h.pop>=20?h.pop+'%':'')+'</div>';
+      H.appendChild(d);
+    });
+    $("#hRange").textContent=show[0].t+" – "+show[23].t;
+    var wk=$("#week");wk.innerHTML="";
+    var his=L.daily.map(function(d){return d.hi}),los=L.daily.map(function(d){return d.lo});
+    var wmin=Math.min.apply(0,los),wmax=Math.max.apply(0,his),span=(wmax-wmin)||1;
+    L.daily.forEach(function(d){
+      var left=((d.lo-wmin)/span)*100,width=((d.hi-d.lo)/span)*100;
+      var row=document.createElement("div");row.className="day";
+      row.innerHTML='<div class="dn">'+d.day+'</div><div class="di">'+icon(d.cond,false)+'</div>'+
+        '<div class="rng"><i style="left:'+left+'%;width:'+Math.max(width,6)+'%"></i></div>'+
+        '<div class="dt"><span>'+deg(d.lo)+'</span>　'+deg(d.hi)+'</div>';
+      wk.appendChild(row);
+    });
+    buildFx(c.cond);
+  }
+  function buildFx(cond){
+    fx.innerHTML="";var i,e;
+    if(cond==="rain"||cond==="drizzle"||cond==="thunderstorm"){
+      var n=cond==="drizzle"?22:40;
+      for(i=0;i<n;i++){e=document.createElement("div");e.className="ln";
+        e.style.left=(Math.random()*100)+"%";e.style.animationDuration=(0.9+Math.random()*0.7)+"s";
+        e.style.animationDelay=(-Math.random()*1.6)+"s";e.style.height=(40+Math.random()*30)+"px";e.style.opacity=(0.3+Math.random()*0.4);fx.appendChild(e);}
+    }else if(cond==="snow"){
+      for(i=0;i<34;i++){e=document.createElement("div");e.className="sp";
+        e.style.left=(Math.random()*100)+"%";e.style.animationDuration=(6+Math.random()*6)+"s";
+        e.style.animationDelay=(-Math.random()*8)+"s";e.style.opacity=(0.3+Math.random()*0.4);fx.appendChild(e);}
+    }
+  }
+  $("#uC").onclick=function(){state.unit="C";this.classList.add("on");$("#uF").classList.remove("on");render();};
+  $("#uF").onclick=function(){state.unit="F";this.classList.add("on");$("#uC").classList.remove("on");render();};
+  render();
+})();
+</script>
+</body>
+</html>

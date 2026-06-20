@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather — an aesthetic benchmark · 一份天气,多种审美</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Anton&family=Noto+Serif:wght@300;400&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0e;--bg2:#131318;--line:#26262e;--ink:#f4f4f6;--mute:#9a9aa6;--accent:#6fb1ff;--gut:clamp(18px,5vw,56px)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Inter","Noto Sans SC",-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(900px 500px at 80% -10%,rgba(111,177,255,.10),transparent 60%),radial-gradient(700px 500px at 0% 0%,rgba(255,200,120,.07),transparent 55%)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--gut)}
+header{padding:clamp(54px,9vw,120px) 0 clamp(30px,5vw,56px)}
+.kick{font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-bottom:22px}
+h1{font-family:"Playfair Display","Noto Sans SC",serif;font-weight:700;font-size:clamp(40px,8vw,92px);line-height:1.0;letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--accent)}
+.sub{margin-top:26px;max-width:62ch;font-size:clamp(15px,1.7vw,19px);color:var(--mute);line-height:1.65}
+.dims{display:flex;gap:8px;flex-wrap:wrap;margin-top:30px}
+.dim{font-size:12px;font-weight:600;letter-spacing:.02em;padding:7px 13px;border:1px solid var(--line);border-radius:100px;color:var(--mute)}
+.dim b{color:var(--ink)}
+.section-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:clamp(40px,6vw,72px) 0 24px;border-top:1px solid var(--line);padding-top:26px}
+.section-h h2{font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.section-h span{font-size:13px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding-bottom:80px}
+.tile{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg2);transition:transform .2s,border-color .2s,box-shadow .2s;display:flex;flex-direction:column;min-height:280px}
+.tile:hover{transform:translateY(-4px);border-color:#3a3a45;box-shadow:0 18px 50px -20px rgba(0,0,0,.8)}
+.swatch{height:168px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.swatch .name{font-size:24px;font-weight:800;z-index:2;text-align:center;padding:0 14px;line-height:1.1}
+.tno{position:absolute;top:12px;left:14px;font-size:12px;font-weight:800;letter-spacing:.1em;z-index:3;opacity:.85}
+.tbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tbody h3{font-size:17px;font-weight:700}
+.tbody .desc{font-size:13.5px;color:var(--mute);line-height:1.45;flex:1}
+.tbody .go{margin-top:8px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:flex;gap:6px}
+.tile:hover .go{gap:12px}
+.soon{border-style:dashed;opacity:.6}
+.soon .swatch{background:#15151b}
+.soon .swatch .name{color:#42424c;font-size:15px;letter-spacing:.2em}
+footer{border-top:1px solid var(--line);padding:30px 0 60px;color:var(--mute);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:920px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.swatch{height:140px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kick">Weather · An Aesthetic Benchmark</div>
+    <h1>One forecast,<br><em>many</em> moods.</h1>
+    <p class="sub">同一份天气数据,不同的设计审美。天气 App 是审美的试金石——它要同时考字体、色彩与情绪、动效、数据可视化、图标与交互手感。挑一种风格,看它如何把"晴雨雪雾"翻译成完全不同的世界。</p>
+    <div class="dims">
+      <span class="dim">自适应情绪主题</span><span class="dim">条件动效</span>
+      <span class="dim">数据可视化</span><span class="dim">图标系统</span><span class="dim">交互手感</span>
+    </div>
+  </div>
+</header>
+<div class="wrap">
+  <div class="section-h"><h2>Choose a Style</h2><span>点击进入 · 顶部可切换城市/单位</span></div>
+  <div class="grid" id="grid"></div>
+</div>
+<footer class="wrap"><span>Mock data · build_weather.py (later: Open-Meteo)</span><span>2026</span></footer>
+<script>
+  var STYLES=[
+    {n:"01",dir:"01-harkonnen",name:"Harkonnen",zh:"哈克南 · 沙丘",desc:"《沙丘》吉迪主星红外黑白:无色,天气以形态与质感表达——黑日、惨白雨痕、噪点风雪。",bg:"#050506",fg:"#e9e6dd",font:"'Anton',sans-serif"},
+    {n:"02",dir:"02-wabi-sabi",name:"Wabi-sabi",zh:"侘寂 · 和风",desc:"washi 纸与墨色,圆相与大留白。晴雨雪雾化作墨色浓淡与陶土/靛蓝的低语。",bg:"#f3efe6",fg:"#23211c",font:"'Noto Serif',serif"}
+  ];
+  var grid=document.getElementById('grid');
+  STYLES.forEach(function(s){
+    var a=document.createElement('a');a.href='styles/'+s.dir+'/index.html';a.className='tile';a.tabIndex=0;
+    var noColor=(s.bg==='#f3efe6')?'#23211c':'#fff';
+    a.innerHTML='<div class="swatch" style="background:'+s.bg+'"><span class="tno" style="color:'+noColor+'">'+s.n+'</span>'+
+      '<span class="name" style="color:'+s.fg+';font-family:'+s.font+'">'+s.name+'</span></div>'+
+      '<div class="tbody"><h3>'+s.name+' · '+s.zh+'</h3><div class="desc">'+s.desc+'</div><div class="go">进入天气 →</div></div>';
+    grid.appendChild(a);
+  });
+  var soon=document.createElement('div');soon.className='tile soon';
+  soon.innerHTML='<div class="swatch"><span class="name">更多风格 · soon</span></div><div class="tbody"><h3>下一种?</h3><div class="desc">新海诚天空 / 浮世绘 / 玻璃拟态 / 终端 / 包豪斯…… 说一个,我来做。</div></div>';
+  grid.appendChild(soon);
+</script>
+</body>
+</html>
