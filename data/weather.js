@@ -26,8 +26,19 @@ window.WEATHER = {
     "lo": 12,
     "humidity": 88,
     "wind": 14,
+    "windDir": 200,
+    "windCompass": "SSW",
+    "sunrise": "05:12",
+    "sunset": "18:40",
+    "sunriseH": 5,
+    "sunsetH": 18,
+    "uv": 2,
+    "pressure": 1004,
+    "visibility": 7,
+    "aqi": 58,
     "summary": "Steady rain easing after midnight.",
-    "localtime": "14:10"
+    "localtime": "14:10",
+    "hour": 14
    },
    "hourly": [
     {
@@ -35,168 +46,192 @@ window.WEATHER = {
      "temp": 14,
      "cond": "rain",
      "pop": 75,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "01:00",
      "temp": 14,
      "cond": "rain",
      "pop": 75,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "02:00",
      "temp": 13,
      "cond": "drizzle",
      "pop": 45,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "03:00",
      "temp": 12,
      "cond": "drizzle",
      "pop": 45,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "04:00",
      "temp": 13,
      "cond": "drizzle",
      "pop": 45,
-     "night": true
+     "night": false,
+     "tod": "dawn"
     },
     {
      "t": "05:00",
      "temp": 14,
      "cond": "rain",
      "pop": 75,
-     "night": true
+     "night": false,
+     "tod": "dawn"
     },
     {
      "t": "06:00",
      "temp": 14,
      "cond": "rain",
      "pop": 75,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "07:00",
      "temp": 15,
      "cond": "rain",
      "pop": 75,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "08:00",
      "temp": 16,
      "cond": "rain",
      "pop": 75,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "09:00",
      "temp": 17,
      "cond": "rain",
      "pop": 75,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "10:00",
      "temp": 17,
      "cond": "rain",
      "pop": 75,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "11:00",
      "temp": 19,
      "cond": "rain",
      "pop": 75,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "12:00",
      "temp": 20,
      "cond": "rain",
      "pop": 75,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "13:00",
      "temp": 20,
      "cond": "rain",
      "pop": 75,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "14:00",
      "temp": 20,
      "cond": "rain",
      "pop": 75,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "15:00",
      "temp": 21,
      "cond": "rain",
      "pop": 75,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "16:00",
      "temp": 21,
      "cond": "rain",
      "pop": 75,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "17:00",
      "temp": 20,
      "cond": "rain",
      "pop": 75,
-     "night": false
+     "night": false,
+     "tod": "dusk"
     },
     {
      "t": "18:00",
      "temp": 19,
      "cond": "rain",
      "pop": 75,
-     "night": false
+     "night": false,
+     "tod": "dusk"
     },
     {
      "t": "19:00",
      "temp": 19,
      "cond": "rain",
      "pop": 75,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "20:00",
      "temp": 18,
      "cond": "rain",
      "pop": 75,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "21:00",
      "temp": 16,
      "cond": "rain",
      "pop": 75,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "22:00",
      "temp": 16,
      "cond": "rain",
      "pop": 75,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "23:00",
      "temp": 16,
      "cond": "rain",
      "pop": 75,
-     "night": true
+     "night": true,
+     "tod": "night"
     }
    ],
    "daily": [
@@ -264,8 +299,19 @@ window.WEATHER = {
     "lo": 9,
     "humidity": 94,
     "wind": 6,
+    "windDir": 150,
+    "windCompass": "SSE",
+    "sunrise": "06:12",
+    "sunset": "18:40",
+    "sunriseH": 6,
+    "sunsetH": 18,
+    "uv": 1,
+    "pressure": 1010,
+    "visibility": 4,
+    "aqi": 41,
     "summary": "Morning mist settling over the hills.",
-    "localtime": "14:10"
+    "localtime": "14:10",
+    "hour": 14
    },
    "hourly": [
     {
@@ -273,168 +319,192 @@ window.WEATHER = {
      "temp": 11,
      "cond": "fog",
      "pop": 15,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "01:00",
      "temp": 11,
      "cond": "fog",
      "pop": 15,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "02:00",
      "temp": 10,
      "cond": "fog",
      "pop": 15,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "03:00",
      "temp": 9,
      "cond": "fog",
      "pop": 15,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "04:00",
      "temp": 10,
      "cond": "fog",
      "pop": 15,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "05:00",
      "temp": 11,
      "cond": "fog",
      "pop": 15,
-     "night": true
+     "night": false,
+     "tod": "dawn"
     },
     {
      "t": "06:00",
      "temp": 10,
      "cond": "fog",
      "pop": 15,
-     "night": false
+     "night": false,
+     "tod": "dawn"
     },
     {
      "t": "07:00",
      "temp": 11,
      "cond": "fog",
      "pop": 15,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "08:00",
      "temp": 13,
      "cond": "fog",
      "pop": 15,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "09:00",
      "temp": 13,
      "cond": "fog",
      "pop": 15,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "10:00",
      "temp": 13,
      "cond": "fog",
      "pop": 15,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "11:00",
      "temp": 14,
      "cond": "cloudy",
      "pop": 12,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "12:00",
      "temp": 16,
      "cond": "cloudy",
      "pop": 12,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "13:00",
      "temp": 16,
      "cond": "cloudy",
      "pop": 12,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "14:00",
      "temp": 15,
      "cond": "cloudy",
      "pop": 12,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "15:00",
      "temp": 16,
      "cond": "cloudy",
      "pop": 12,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "16:00",
      "temp": 16,
      "cond": "cloudy",
      "pop": 12,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "17:00",
      "temp": 15,
      "cond": "cloudy",
      "pop": 12,
-     "night": false
+     "night": false,
+     "tod": "dusk"
     },
     {
      "t": "18:00",
      "temp": 15,
      "cond": "cloudy",
      "pop": 12,
-     "night": false
+     "night": false,
+     "tod": "dusk"
     },
     {
      "t": "19:00",
      "temp": 15,
      "cond": "cloudy",
      "pop": 12,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "20:00",
      "temp": 14,
      "cond": "cloudy",
      "pop": 12,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "21:00",
      "temp": 12,
      "cond": "cloudy",
      "pop": 12,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "22:00",
      "temp": 12,
      "cond": "cloudy",
      "pop": 12,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "23:00",
      "temp": 12,
      "cond": "cloudy",
      "pop": 12,
-     "night": true
+     "night": true,
+     "tod": "night"
     }
    ],
    "daily": [
@@ -502,8 +572,19 @@ window.WEATHER = {
     "lo": -6,
     "humidity": 90,
     "wind": 24,
+    "windDir": 350,
+    "windCompass": "N",
+    "sunrise": "10:12",
+    "sunset": "16:40",
+    "sunriseH": 10,
+    "sunsetH": 16,
+    "uv": 0,
+    "pressure": 995,
+    "visibility": 6,
+    "aqi": 12,
     "summary": "Light snow and a biting north wind.",
-    "localtime": "14:10"
+    "localtime": "14:10",
+    "hour": 14
    },
    "hourly": [
     {
@@ -511,168 +592,192 @@ window.WEATHER = {
      "temp": -4,
      "cond": "snow",
      "pop": 70,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "01:00",
      "temp": -4,
      "cond": "snow",
      "pop": 70,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "02:00",
      "temp": -5,
      "cond": "snow",
      "pop": 70,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "03:00",
      "temp": -6,
      "cond": "snow",
      "pop": 70,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "04:00",
      "temp": -5,
      "cond": "snow",
      "pop": 70,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "05:00",
      "temp": -4,
      "cond": "snow",
      "pop": 70,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "06:00",
      "temp": -5,
      "cond": "snow",
      "pop": 70,
-     "night": false
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "07:00",
      "temp": -4,
      "cond": "snow",
      "pop": 70,
-     "night": false
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "08:00",
      "temp": -3,
      "cond": "snow",
      "pop": 70,
-     "night": false
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "09:00",
      "temp": -3,
      "cond": "snow",
      "pop": 70,
-     "night": false
+     "night": false,
+     "tod": "dawn"
     },
     {
      "t": "10:00",
      "temp": -3,
      "cond": "snow",
      "pop": 70,
-     "night": false
+     "night": false,
+     "tod": "dawn"
     },
     {
      "t": "11:00",
      "temp": -2,
      "cond": "snow",
      "pop": 70,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "12:00",
      "temp": -1,
      "cond": "snow",
      "pop": 70,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "13:00",
      "temp": -1,
      "cond": "snow",
      "pop": 70,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "14:00",
      "temp": -2,
      "cond": "snow",
      "pop": 70,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "15:00",
      "temp": -1,
      "cond": "snow",
      "pop": 70,
-     "night": false
+     "night": false,
+     "tod": "dusk"
     },
     {
      "t": "16:00",
      "temp": -1,
      "cond": "snow",
      "pop": 70,
-     "night": false
+     "night": false,
+     "tod": "dusk"
     },
     {
      "t": "17:00",
      "temp": -2,
      "cond": "snow",
      "pop": 70,
-     "night": false
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "18:00",
      "temp": -2,
      "cond": "snow",
      "pop": 70,
-     "night": false
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "19:00",
      "temp": -2,
      "cond": "snow",
      "pop": 70,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "20:00",
      "temp": -2,
      "cond": "snow",
      "pop": 70,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "21:00",
      "temp": -4,
      "cond": "snow",
      "pop": 70,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "22:00",
      "temp": -4,
      "cond": "snow",
      "pop": 70,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "23:00",
      "temp": -3,
      "cond": "snow",
      "pop": 70,
-     "night": true
+     "night": true,
+     "tod": "night"
     }
    ],
    "daily": [
@@ -740,8 +845,19 @@ window.WEATHER = {
     "lo": 30,
     "humidity": 28,
     "wind": 10,
+    "windDir": 300,
+    "windCompass": "WNW",
+    "sunrise": "06:12",
+    "sunset": "19:40",
+    "sunriseH": 6,
+    "sunsetH": 19,
+    "uv": 10,
+    "pressure": 1008,
+    "visibility": 9,
+    "aqi": 96,
     "summary": "Clear skies, fierce desert heat.",
-    "localtime": "14:10"
+    "localtime": "14:10",
+    "hour": 14
    },
    "hourly": [
     {
@@ -749,168 +865,192 @@ window.WEATHER = {
      "temp": 33,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "01:00",
      "temp": 33,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "02:00",
      "temp": 31,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "03:00",
      "temp": 30,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "04:00",
      "temp": 32,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "05:00",
      "temp": 32,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": false,
+     "tod": "dawn"
     },
     {
      "t": "06:00",
      "temp": 33,
      "cond": "clear",
      "pop": 2,
-     "night": false
+     "night": false,
+     "tod": "dawn"
     },
     {
      "t": "07:00",
      "temp": 34,
      "cond": "clear",
      "pop": 2,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "08:00",
      "temp": 37,
      "cond": "clear",
      "pop": 2,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "09:00",
      "temp": 38,
      "cond": "clear",
      "pop": 2,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "10:00",
      "temp": 39,
      "cond": "clear",
      "pop": 2,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "11:00",
      "temp": 41,
      "cond": "clear",
      "pop": 2,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "12:00",
      "temp": 44,
      "cond": "clear",
      "pop": 2,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "13:00",
      "temp": 44,
      "cond": "clear",
      "pop": 2,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "14:00",
      "temp": 44,
      "cond": "clear",
      "pop": 2,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "15:00",
      "temp": 45,
      "cond": "clear",
      "pop": 2,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "16:00",
      "temp": 45,
      "cond": "partly-cloudy",
      "pop": 8,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "17:00",
      "temp": 44,
      "cond": "partly-cloudy",
      "pop": 8,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "18:00",
      "temp": 43,
      "cond": "clear",
      "pop": 2,
-     "night": false
+     "night": false,
+     "tod": "dusk"
     },
     {
      "t": "19:00",
      "temp": 42,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": false,
+     "tod": "dusk"
     },
     {
      "t": "20:00",
      "temp": 40,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "21:00",
      "temp": 37,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "22:00",
      "temp": 36,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "23:00",
      "temp": 35,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": true,
+     "tod": "night"
     }
    ],
    "daily": [
@@ -978,8 +1118,19 @@ window.WEATHER = {
     "lo": 7,
     "humidity": 80,
     "wind": 16,
+    "windDir": 240,
+    "windCompass": "WSW",
+    "sunrise": "06:12",
+    "sunset": "17:40",
+    "sunriseH": 6,
+    "sunsetH": 17,
+    "uv": 1,
+    "pressure": 1001,
+    "visibility": 8,
+    "aqi": 37,
     "summary": "Grey and overcast, drizzle by dusk.",
-    "localtime": "14:10"
+    "localtime": "14:10",
+    "hour": 14
    },
    "hourly": [
     {
@@ -987,168 +1138,192 @@ window.WEATHER = {
      "temp": 9,
      "cond": "overcast",
      "pop": 20,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "01:00",
      "temp": 9,
      "cond": "overcast",
      "pop": 20,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "02:00",
      "temp": 8,
      "cond": "overcast",
      "pop": 20,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "03:00",
      "temp": 7,
      "cond": "overcast",
      "pop": 20,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "04:00",
      "temp": 8,
      "cond": "overcast",
      "pop": 20,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "05:00",
      "temp": 9,
      "cond": "overcast",
      "pop": 20,
-     "night": true
+     "night": false,
+     "tod": "dawn"
     },
     {
      "t": "06:00",
      "temp": 8,
      "cond": "overcast",
      "pop": 20,
-     "night": false
+     "night": false,
+     "tod": "dawn"
     },
     {
      "t": "07:00",
      "temp": 9,
      "cond": "overcast",
      "pop": 20,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "08:00",
      "temp": 11,
      "cond": "overcast",
      "pop": 20,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "09:00",
      "temp": 11,
      "cond": "overcast",
      "pop": 20,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "10:00",
      "temp": 11,
      "cond": "overcast",
      "pop": 20,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "11:00",
      "temp": 12,
      "cond": "overcast",
      "pop": 20,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "12:00",
      "temp": 14,
      "cond": "overcast",
      "pop": 20,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "13:00",
      "temp": 14,
      "cond": "overcast",
      "pop": 20,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "14:00",
      "temp": 13,
      "cond": "overcast",
      "pop": 20,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "15:00",
      "temp": 14,
      "cond": "overcast",
      "pop": 20,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "16:00",
      "temp": 14,
      "cond": "overcast",
      "pop": 20,
-     "night": false
+     "night": false,
+     "tod": "dusk"
     },
     {
      "t": "17:00",
      "temp": 13,
      "cond": "overcast",
      "pop": 20,
-     "night": false
+     "night": false,
+     "tod": "dusk"
     },
     {
      "t": "18:00",
      "temp": 13,
      "cond": "overcast",
      "pop": 20,
-     "night": false
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "19:00",
      "temp": 13,
      "cond": "overcast",
      "pop": 20,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "20:00",
      "temp": 12,
      "cond": "overcast",
      "pop": 20,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "21:00",
      "temp": 10,
      "cond": "overcast",
      "pop": 20,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "22:00",
      "temp": 10,
      "cond": "overcast",
      "pop": 20,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "23:00",
      "temp": 10,
      "cond": "overcast",
      "pop": 20,
-     "night": true
+     "night": true,
+     "tod": "night"
     }
    ],
    "daily": [
@@ -1216,8 +1391,19 @@ window.WEATHER = {
     "lo": 24,
     "humidity": 86,
     "wind": 12,
+    "windDir": 180,
+    "windCompass": "S",
+    "sunrise": "07:12",
+    "sunset": "19:40",
+    "sunriseH": 7,
+    "sunsetH": 19,
+    "uv": 7,
+    "pressure": 1006,
+    "visibility": 5,
+    "aqi": 74,
     "summary": "Heavy afternoon thunderstorms.",
-    "localtime": "14:10"
+    "localtime": "14:10",
+    "hour": 14
    },
    "hourly": [
     {
@@ -1225,168 +1411,192 @@ window.WEATHER = {
      "temp": 26,
      "cond": "thunderstorm",
      "pop": 85,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "01:00",
      "temp": 26,
      "cond": "thunderstorm",
      "pop": 85,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "02:00",
      "temp": 25,
      "cond": "thunderstorm",
      "pop": 85,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "03:00",
      "temp": 24,
      "cond": "thunderstorm",
      "pop": 85,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "04:00",
      "temp": 25,
      "cond": "thunderstorm",
      "pop": 85,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "05:00",
      "temp": 26,
      "cond": "thunderstorm",
      "pop": 85,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "06:00",
      "temp": 25,
      "cond": "thunderstorm",
      "pop": 85,
-     "night": false
+     "night": false,
+     "tod": "dawn"
     },
     {
      "t": "07:00",
      "temp": 26,
      "cond": "thunderstorm",
      "pop": 85,
-     "night": false
+     "night": false,
+     "tod": "dawn"
     },
     {
      "t": "08:00",
      "temp": 28,
      "cond": "cloudy",
      "pop": 12,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "09:00",
      "temp": 28,
      "cond": "cloudy",
      "pop": 12,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "10:00",
      "temp": 28,
      "cond": "cloudy",
      "pop": 12,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "11:00",
      "temp": 29,
      "cond": "thunderstorm",
      "pop": 85,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "12:00",
      "temp": 31,
      "cond": "thunderstorm",
      "pop": 85,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "13:00",
      "temp": 31,
      "cond": "thunderstorm",
      "pop": 85,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "14:00",
      "temp": 30,
      "cond": "thunderstorm",
      "pop": 85,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "15:00",
      "temp": 31,
      "cond": "thunderstorm",
      "pop": 85,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "16:00",
      "temp": 31,
      "cond": "thunderstorm",
      "pop": 85,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "17:00",
      "temp": 30,
      "cond": "thunderstorm",
      "pop": 85,
-     "night": false
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "18:00",
      "temp": 30,
      "cond": "thunderstorm",
      "pop": 85,
-     "night": false
+     "night": false,
+     "tod": "dusk"
     },
     {
      "t": "19:00",
      "temp": 30,
      "cond": "thunderstorm",
      "pop": 85,
-     "night": true
+     "night": false,
+     "tod": "dusk"
     },
     {
      "t": "20:00",
      "temp": 29,
      "cond": "thunderstorm",
      "pop": 85,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "21:00",
      "temp": 27,
      "cond": "thunderstorm",
      "pop": 85,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "22:00",
      "temp": 27,
      "cond": "thunderstorm",
      "pop": 85,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "23:00",
      "temp": 27,
      "cond": "thunderstorm",
      "pop": 85,
-     "night": true
+     "night": true,
+     "tod": "night"
     }
    ],
    "daily": [
@@ -1454,8 +1664,19 @@ window.WEATHER = {
     "lo": 20,
     "humidity": 70,
     "wind": 18,
+    "windDir": 70,
+    "windCompass": "ENE",
+    "sunrise": "06:12",
+    "sunset": "19:40",
+    "sunriseH": 6,
+    "sunsetH": 19,
+    "uv": 9,
+    "pressure": 1015,
+    "visibility": 16,
+    "aqi": 18,
     "summary": "Clear night under steady trade winds.",
-    "localtime": "21:10"
+    "localtime": "21:10",
+    "hour": 21
    },
    "hourly": [
     {
@@ -1463,168 +1684,192 @@ window.WEATHER = {
      "temp": 22,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "01:00",
      "temp": 22,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "02:00",
      "temp": 21,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "03:00",
      "temp": 20,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "04:00",
      "temp": 21,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "05:00",
      "temp": 22,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": false,
+     "tod": "dawn"
     },
     {
      "t": "06:00",
      "temp": 21,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": false,
+     "tod": "dawn"
     },
     {
      "t": "07:00",
      "temp": 22,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "08:00",
      "temp": 24,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "09:00",
      "temp": 24,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "10:00",
      "temp": 24,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "11:00",
      "temp": 25,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "12:00",
      "temp": 27,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "13:00",
      "temp": 27,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "14:00",
      "temp": 26,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "15:00",
      "temp": 27,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "16:00",
      "temp": 27,
-     "cond": "clear",
-     "pop": 2,
-     "night": true
+     "cond": "partly-cloudy",
+     "pop": 8,
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "17:00",
      "temp": 26,
-     "cond": "clear",
-     "pop": 2,
-     "night": true
+     "cond": "partly-cloudy",
+     "pop": 8,
+     "night": false,
+     "tod": "day"
     },
     {
      "t": "18:00",
      "temp": 26,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": false,
+     "tod": "dusk"
     },
     {
      "t": "19:00",
      "temp": 26,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": false,
+     "tod": "dusk"
     },
     {
      "t": "20:00",
      "temp": 25,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "21:00",
      "temp": 23,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "22:00",
      "temp": 23,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": true,
+     "tod": "night"
     },
     {
      "t": "23:00",
      "temp": 23,
      "cond": "clear",
      "pop": 2,
-     "night": true
+     "night": true,
+     "tod": "night"
     }
    ],
    "daily": [

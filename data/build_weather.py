@@ -37,33 +37,50 @@ CITIES = [
 
 WET = {"rain","thunderstorm","drizzle","snow"}
 
+# id -> sunrise(h), sunset(h), windDir(deg), uv, pressure(hPa), visibility(km), aqi
+EXTRA = {
+    "tokyo":     (5,  18, 200, 2,  1004, 7,  58),
+    "kyoto":     (6,  18, 150, 1,  1010, 4,  41),
+    "reykjavik": (10, 16, 350, 0,  995,  6,  12),
+    "dubai":     (6,  19, 300, 10, 1008, 9,  96),
+    "london":    (6,  17, 240, 1,  1001, 8,  37),
+    "singapore": (7,  19, 180, 7,  1006, 5,  74),
+    "honolulu":  (6,  19, 70,  9,  1015, 16, 18),
+}
+COMPASS = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"]
+
+def tod(h, sr, ss):
+    if h < sr - 1 or h >= ss + 1: return "night"
+    if h < sr + 1: return "dawn"
+    if h >= ss - 1: return "dusk"
+    return "day"
+
 def pop_for(cond):
     return {"thunderstorm":85,"rain":75,"drizzle":45,"snow":70,"overcast":20,
             "cloudy":12,"fog":15,"partly-cloudy":8,"windy":10,"clear":2}.get(cond,5)
 
-def hourly(base, amp, cond, is_night):
+def hourly(base, amp, cond, sr, ss):
     out = []
     for h in range(24):
         # diurnal curve peaking ~15:00, trough ~05:00
         temp = base + amp * math.sin((h - 9) / 24.0 * 2 * math.pi)
-        # a little texture
         wobble = 0.6 * math.sin(h * 1.7)
         t = round(temp + wobble)
         c = cond
-        # let the sky vary slightly through the day
         if cond == "rain" and h in (2, 3, 4): c = "drizzle"
         if cond == "thunderstorm" and h in (8, 9, 10): c = "cloudy"
         if cond == "fog" and h >= 11: c = "cloudy"
-        if cond == "clear" and not is_night and h in (16, 17): c = "partly-cloudy"
-        night_hour = (h < 6 or h >= 19)
+        if cond == "clear" and h in (16, 17) and sr < h < ss: c = "partly-cloudy"
+        td = tod(h, sr, ss)
         out.append({"t": "%02d:00" % h, "temp": t, "cond": c,
-                    "pop": pop_for(c), "night": is_night or night_hour})
+                    "pop": pop_for(c), "night": td == "night", "tod": td})
     return out
 
 def build():
     locs = []
     for (cid, name, region, cond, base, amp, hum, wind, night, summary, wconds, wstart) in CITIES:
-        hrs = hourly(base, amp, cond, night)
+        sr, ss, wdir, uv, pres, vis, aqi = EXTRA[cid]
+        hrs = hourly(base, amp, cond, sr, ss)
         temps = [x["temp"] for x in hrs]
         hi, lo = max(temps), min(temps)
         cur_h = 21 if night else 14
@@ -78,7 +95,10 @@ def build():
             "current": {
                 "temp": hrs[cur_h]["temp"], "feels": hrs[cur_h]["temp"] - (2 if wind > 18 else 0) + (2 if hum > 80 and base > 25 else 0),
                 "cond": cond, "hi": hi, "lo": lo, "humidity": hum, "wind": wind,
-                "summary": summary, "localtime": "21:10" if night else "14:10",
+                "windDir": wdir, "windCompass": COMPASS[round(wdir / 22.5) % 16],
+                "sunrise": "%02d:%02d" % (sr, 12 if sr else 0), "sunset": "%02d:%02d" % (ss, 40),
+                "sunriseH": sr, "sunsetH": ss, "uv": uv, "pressure": pres, "visibility": vis, "aqi": aqi,
+                "summary": summary, "localtime": "21:10" if night else "14:10", "hour": cur_h,
             },
             "hourly": hrs,
             "daily": days,

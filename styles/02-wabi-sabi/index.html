@@ -8,36 +8,31 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Serif+SC:wght@200;300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{
-  --washi:#f3efe6; --washi2:#ebe5d8; --sumi:#23211c; --soft:#6b665b; --faint:#a39c8c;
-  --clay:#9c6b4f; --indigo:#3b4a5a; --line:#d4cdbd; --accent:var(--clay);
-  --serif:"Noto Serif","Noto Serif SC","Songti SC",Georgia,serif;
-}
+:root{--washi:#f3efe6;--washi2:#ebe5d8;--sumi:#23211c;--soft:#6b665b;--faint:#a39c8c;--clay:#9c6b4f;--indigo:#3b4a5a;--line:#d4cdbd;--accent:var(--clay);--serif:"Noto Serif","Noto Serif SC","Songti SC",Georgia,serif}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%}
-body{font-family:var(--serif);background:#e7e1d4;color:var(--sumi);font-weight:400;
-  -webkit-font-smoothing:antialiased;display:flex;justify-content:center;min-height:100%}
-.app{width:100%;max-width:460px;min-height:100vh;position:relative;overflow:hidden;
-  background:var(--washi);transition:background .9s ease,color .9s ease;
-  background-image:radial-gradient(rgba(120,110,90,.04) 1px,transparent 1px);background-size:5px 5px}
-/* condition tones — quiet shifts in the washi + accent */
+body{font-family:var(--serif);background:#e7e1d4;color:var(--sumi);font-weight:400;-webkit-font-smoothing:antialiased;display:flex;justify-content:center;align-items:flex-start;min-height:100%}
+.app{width:100%;max-width:460px;min-height:100vh;position:relative;overflow-x:hidden;background:var(--washi);transition:background .9s ease,color .9s ease;background-image:radial-gradient(rgba(120,110,90,.04) 1px,transparent 1px);background-size:5px 5px;touch-action:pan-y}
+.atmos{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(100vw,460px);height:100vh;pointer-events:none;z-index:0;overflow:hidden}
 .app[data-cond="rain"],.app[data-cond="drizzle"]{background-color:#e6e6e2;--accent:var(--indigo)}
 .app[data-cond="thunderstorm"]{background-color:#dcdcdb;--accent:var(--indigo)}
 .app[data-cond="snow"]{background-color:#f6f4ee}
 .app[data-cond="fog"]{background-color:#e8e6df}
 .app[data-cond="overcast"],.app[data-cond="cloudy"]{background-color:#e8e4da}
-.app[data-cond="windy"]{background-color:#ede8dc}
-.app[data-night="1"]{background-color:#cfc9bb;--accent:var(--indigo);color:#2a2822}
-.app[data-cond="fog"]::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;
-  background:radial-gradient(130% 80% at 50% 40%,rgba(243,239,230,.7),transparent 70%)}
-
+.app[data-tod="dawn"]{background-color:#f1e8d8}
+.app[data-tod="dusk"]{background-color:#ece1d2}
+.app[data-tod="night"]{background-color:#cfc9bb;--accent:var(--indigo);color:#2a2822}
+.app[data-cond="fog"]::after{content:"";position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(100vw,460px);height:100vh;pointer-events:none;z-index:3;background:radial-gradient(130% 80% at 50% 40%,rgba(243,239,230,.7),transparent 70%)}
+.sun{position:absolute;left:70%;top:14%;width:120px;height:120px;border-radius:50%;border:2px solid var(--accent);border-right-color:transparent;transform:rotate(-25deg);opacity:.5;transition:left .5s ease,top .5s ease,opacity .5s;z-index:0}
+.app[data-sun="0"] .sun{opacity:0}
+.app[data-moon="1"] .sun{border-color:var(--indigo);border-right-color:var(--indigo);border-top-color:transparent;opacity:.45}
 .fx{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .ln{position:absolute;top:-12%;width:1px;height:54px;background:linear-gradient(180deg,transparent,rgba(59,74,90,.4));animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(130vh)}}
 .sp{position:absolute;top:-6%;width:4px;height:4px;border-radius:50%;background:rgba(120,116,104,.5);animation:drift linear infinite}
 @keyframes drift{to{transform:translate(10px,120vh)}}
 
-main{position:relative;z-index:5;padding:0 0 60px}
+main{position:relative;z-index:5;padding:0 0 56px}
 .bar{display:flex;align-items:center;justify-content:space-between;padding:30px 28px 6px}
 .brand{display:flex;align-items:center;gap:14px}
 .brand .e{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--sumi);border-right-color:transparent;transform:rotate(-30deg)}
@@ -49,59 +44,83 @@ main{position:relative;z-index:5;padding:0 0 60px}
 .tabs{display:flex;overflow-x:auto;padding:14px 28px 2px;gap:22px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;background:none;border:none;font-family:var(--serif);font-weight:300;font-size:13px;letter-spacing:.14em;color:var(--faint);cursor:pointer;padding:4px 0 10px;position:relative;white-space:nowrap;transition:color .3s}
-.tab:hover{color:var(--sumi)}
-.tab.on{color:var(--sumi)}
+.tab:hover{color:var(--sumi)}.tab.on{color:var(--sumi)}
 .tab.on::after{content:"";position:absolute;left:50%;bottom:0;width:4px;height:4px;background:var(--accent);border-radius:50%;transform:translateX(-50%)}
 
-.now{padding:50px 30px 20px;position:relative}
-.now .mark{position:absolute;right:26px;top:22px;width:96px;height:96px;opacity:.9}
+.now{padding:42px 30px 16px;position:relative}
+.now .mark{position:absolute;right:26px;top:20px;width:84px;height:84px;opacity:.9;z-index:2}
 .now .loc{font-size:15px;letter-spacing:.42em;font-weight:400}
 .now .reg{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--faint);margin-top:10px}
-.now .temp{font-weight:200;font-size:118px;line-height:1;letter-spacing:.01em;margin:30px 0 4px}
-.now .temp sup{font-size:34px;font-weight:200;vertical-align:top;color:var(--soft)}
+.now .view{height:14px;margin-top:16px;font-size:10px;letter-spacing:.26em;color:var(--faint)}
+.now .view b{color:var(--sumi);cursor:pointer;border-bottom:1px solid var(--accent)}
+.now .temp{font-weight:200;font-size:110px;line-height:1;margin:6px 0 2px}
+.now .temp sup{font-size:32px;font-weight:200;vertical-align:top;color:var(--soft)}
 .now .cond{font-size:14px;letter-spacing:.22em;color:var(--soft)}
 .now .cond .jp{color:var(--accent)}
-.now .hl{margin-top:18px;font-size:12px;letter-spacing:.14em;color:var(--faint)}
+.now .hl{margin-top:16px;font-size:12px;letter-spacing:.14em;color:var(--faint)}
 .now .hl b{color:var(--sumi);font-weight:400}
-.now .sum{margin-top:30px;font-weight:300;font-size:15px;line-height:1.9;color:var(--soft);max-width:30ch}
+.now .sum{margin-top:24px;font-weight:300;font-size:15px;line-height:1.85;color:var(--soft);max-width:30ch}
 
-.metrics{display:flex;gap:0;margin:34px 30px 0;border-top:1px solid var(--line);padding-top:22px}
-.metrics div{flex:1}
-.metrics .k{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--faint)}
-.metrics .v{font-weight:300;font-size:26px;margin-top:8px}
-.metrics .v span{font-size:13px;color:var(--soft)}
-
-.sect{padding:46px 30px 0}
-.sect-h{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--faint);margin-bottom:22px;display:flex;justify-content:space-between}
-.hours{display:flex;overflow-x:auto;gap:0;margin:0 -30px;padding:0 30px 6px;scrollbar-width:none}
+.scrub{margin-top:24px}
+.scrub-h{display:flex;justify-content:space-between;padding:0 30px 10px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint)}
+.hours{display:flex;overflow-x:auto;margin:0;padding:2px 30px 6px;scrollbar-width:none;cursor:ew-resize}
 .hours::-webkit-scrollbar{display:none}
-.hour{flex:none;width:60px;text-align:center;padding:6px 0}
+.hour{flex:none;width:58px;text-align:center;padding:8px 0;border-radius:14px;transition:background .2s}
+.hour.sel{background:rgba(156,107,79,.12)}
 .hour .ht{font-size:11px;color:var(--faint);font-weight:300}
-.hour .hi{width:24px;height:24px;margin:14px auto 12px;opacity:.85}
+.hour.sel .ht{color:var(--sumi)}
+.hour .hi{width:22px;height:22px;margin:12px auto 10px;opacity:.85}
 .hour .hv{font-weight:300;font-size:20px}
-.hour .hp{font-size:9px;color:var(--accent);margin-top:8px;min-height:12px;letter-spacing:.04em}
+.hour .hp{font-size:9px;color:var(--accent);margin-top:7px;min-height:11px}
 
-.week{padding-top:4px}
-.day{display:grid;grid-template-columns:50px 26px 1fr auto;gap:16px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+.dials{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:30px 30px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dial{padding:22px 10px 18px;text-align:center}
+.dial:first-child{border-right:1px solid var(--line)}
+.dial .k{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
+.dial svg{width:116px;height:116px;margin:0 auto}
+.dial .v{font-weight:300;font-size:16px;margin-top:8px}
+.dial .v span{font-size:11px;color:var(--soft);letter-spacing:.06em}
+.metrics{display:flex;margin:24px 30px 0;border-top:1px solid var(--line);padding-top:20px}
+.metrics div{flex:1;text-align:center}
+.metrics .k{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--faint)}
+.metrics .v{font-weight:300;font-size:22px;margin-top:7px}
+.metrics .v span{font-size:11px;color:var(--soft)}
+
+.sect{padding:40px 30px 0}
+.sect-h{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--faint);margin-bottom:18px;display:flex;justify-content:space-between}
+.week{padding-top:2px}
+.day{border-top:1px solid var(--line)}
 .day:first-child{border-top:none}
+.day .drow{display:grid;grid-template-columns:48px 24px 1fr auto 14px;gap:16px;align-items:center;padding:18px 0;cursor:pointer}
 .day .dn{font-size:14px;letter-spacing:.1em}
 .day .di{width:22px;height:22px;opacity:.85}
 .day .rng{position:relative;height:2px;background:var(--line)}
 .day .rng i{position:absolute;height:100%;background:var(--accent);opacity:.8}
 .day .dt{font-weight:300;font-size:15px;white-space:nowrap}
 .day .dt span{color:var(--faint)}
+.day .chev{font-size:10px;color:var(--faint);transition:transform .25s}
+.day.open .chev{transform:rotate(90deg);color:var(--sumi)}
+.day-detail{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.day.open .day-detail{max-height:120px}
+.day-detail .inner{padding:2px 0 18px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.day-detail .c{text-align:center}
+.day-detail .c .k{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.day-detail .c .v{font-weight:300;font-size:17px;margin-top:6px}
 
 .foot{padding:40px 30px 0;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--faint);text-align:center}
-
 svg.ic{display:block;width:100%;height:100%}
 svg.ic *{stroke:var(--sumi);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-svg.ic .ink{fill:var(--sumi);stroke:none}
-svg.ic .acc{stroke:var(--accent)}
+svg.ic .ink{fill:var(--sumi);stroke:none}svg.ic .acc{stroke:var(--accent)}
+.gsvg *{stroke:var(--sumi);fill:none;stroke-width:1.3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.gsvg .dim{stroke:var(--line)}.gsvg .acc{stroke:var(--accent)}.gsvg .fillacc{fill:var(--accent);stroke:none}.gsvg .txt{fill:var(--faint);stroke:none;font:8px Noto Serif;letter-spacing:.5px}
 </style>
 </head>
 <body>
-<div class="app" id="app" data-cond="clear" data-night="0">
-  <div class="fx" id="fx"></div>
+<div class="app" id="app" data-cond="clear" data-tod="day" data-sun="1" data-moon="0">
+  <div class="atmos">
+    <div class="sun" id="sun"></div>
+    <div class="fx" id="fx"></div>
+  </div>
   <main>
     <div class="bar">
       <div class="brand"><span class="e"></span><b>間<small>天気 · TENKI</small></b></div>
@@ -113,27 +132,33 @@ svg.ic .acc{stroke:var(--accent)}
       <div class="mark" id="mark"></div>
       <div class="loc" id="loc">—</div>
       <div class="reg" id="reg">—</div>
+      <div class="view" id="view"></div>
       <div class="temp" id="temp">0<sup>°</sup></div>
       <div class="cond" id="cond">—</div>
       <div class="hl">最高 <b id="hi">0°</b> &nbsp; 最低 <b id="lo">0°</b> &nbsp; 体感 <b id="feels">0°</b></div>
       <div class="sum" id="sum">—</div>
-      <div class="metrics">
-        <div><div class="k">湿度 Humidity</div><div class="v" id="hum">0<span>%</span></div></div>
-        <div><div class="k">風 Wind</div><div class="v" id="wind">0<span> km/h</span></div></div>
-        <div><div class="k">時刻 Local</div><div class="v" id="time">—</div></div>
-      </div>
     </section>
 
-    <div class="sect">
-      <div class="sect-h"><span>二十四時間 · Next 24h</span><span id="hRange">—</span></div>
+    <div class="scrub">
+      <div class="scrub-h"><span>拖动时间轴 · drag</span><span id="hRange">—</span></div>
       <div class="hours" id="hours"></div>
     </div>
 
-    <div class="sect">
-      <div class="sect-h"><span>七日 · Seven days</span><span></span></div>
-      <div class="week" id="week"></div>
+    <div class="dials">
+      <div class="dial"><div class="k">風 Wind</div><div id="compass"></div><div class="v" id="windV">—</div></div>
+      <div class="dial"><div class="k">日 Sun</div><div id="sunarc"></div><div class="v" id="sunV"><span>—</span></div></div>
+    </div>
+    <div class="metrics">
+      <div><div class="k">湿度</div><div class="v" id="hum">0<span>%</span></div></div>
+      <div><div class="k">UV</div><div class="v" id="uv">0</div></div>
+      <div><div class="k">気圧</div><div class="v" id="press">0</div></div>
+      <div><div class="k">AQI</div><div class="v" id="aqi">0</div></div>
     </div>
 
+    <div class="sect">
+      <div class="sect-h"><span>七日 · tap to open</span><span></span></div>
+      <div class="week" id="week"></div>
+    </div>
     <div class="foot">Mock data · 侘寂 Wabi-sabi · No.02</div>
   </main>
 </div>
@@ -142,86 +167,110 @@ svg.ic .acc{stroke:var(--accent)}
 <script>
 (function(){
   "use strict";
-  var W=window.WEATHER, LOC=W.locations, state={city:0,unit:"C"};
+  var W=window.WEATHER, LOC=W.locations, state={city:0,unit:"C",hour:null,openDay:-1};
   var $=function(s){return document.querySelector(s)};
-  var app=$("#app"), fx=$("#fx");
-  var JP={clear:"晴",  "partly-cloudy":"薄曇",cloudy:"曇",overcast:"曇天",fog:"霧",
-          drizzle:"小雨",rain:"雨",thunderstorm:"雷雨",snow:"雪",windy:"風"};
+  var app=$("#app");
+  var JP={clear:"晴","partly-cloudy":"薄曇",cloudy:"曇",overcast:"曇天",fog:"霧",drizzle:"小雨",rain:"雨",thunderstorm:"雷雨",snow:"雪",windy:"風"};
   function conv(c){return state.unit==="C"?Math.round(c):Math.round(c*9/5+32)}
   function deg(c){return conv(c)+"°"}
+  function L(){return LOC[state.city]}
+  function pad(h){return (h<10?"0":"")+h+":00"}
 
-  function icon(cond,night,big){
-    var s='<svg class="ic" viewBox="0 0 32 32">';
-    var sun=night
-      ? '<path class="acc" d="M20 9a8 8 0 1 0 3 9 6.5 6.5 0 0 1-3-9z"/>'
-      : '<circle class="acc" cx="16" cy="15" r="6"/>';
+  function icon(cond,night){
+    var sun=night?'<path class="acc" d="M20 9a8 8 0 1 0 3 9 6.5 6.5 0 0 1-3-9z"/>':'<circle class="acc" cx="16" cy="15" r="6"/>';
     var cloud='<path d="M9 22c-3 0-4-2.4-3.6-4.3C5.8 15.4 8 14.6 9.2 15A6 6 0 0 1 21 14c2.6-.4 4.6 1.4 4.6 3.8 0 2.4-2 4.2-4.6 4.2z"/>';
-    var map={
-      "clear":sun,
-      "partly-cloudy":(night?sun:'<circle class="acc" cx="11" cy="11" r="4.5"/>')+cloud,
-      "cloudy":cloud,
+    var m={"clear":sun,"partly-cloudy":(night?sun:'<circle class="acc" cx="11" cy="11" r="4.5"/>')+cloud,"cloudy":cloud,
       "overcast":cloud+'<path d="M8 26h15" opacity=".4"/>',
       "fog":'<path d="M7 12c3-1 7 1 10 0s5-1 8 0"/><path d="M5 18c4-1 7 1 11 0s6-1 11 0"/><path d="M8 24c3-1 6 1 9 0s4-1 7 0"/>',
       "drizzle":cloud+'<path class="acc" d="M12 24l-1 4"/><path class="acc" d="M20 24l-1 4"/>',
       "rain":cloud+'<path class="acc" d="M11 24l-2 5"/><path class="acc" d="M16 24l-2 5"/><path class="acc" d="M21 24l-2 5"/>',
-      "thunderstorm":cloud+'<path class="ink acc" d="M16 23l-3 5h2.6l-2 4 5-6h-2.6l1.6-3z"/>',
+      "thunderstorm":cloud+'<path class="fillacc" d="M16 23l-3 5h2.6l-2 4 5-6h-2.6l1.6-3z"/>',
       "snow":cloud+'<circle class="ink" cx="11" cy="27" r="1.1"/><circle class="ink" cx="16" cy="29" r="1.1"/><circle class="ink" cx="21" cy="27" r="1.1"/>',
-      "windy":'<path d="M4 13c5 0 12 1 14-1s0-5-3-4"/><path d="M4 19c6 0 16 1 18-1s0-5-3-4"/>'
-    };
-    return s+(map[cond]||cloud)+'</svg>';
+      "windy":'<path d="M4 13c5 0 12 1 14-1s0-5-3-4"/><path d="M4 19c6 0 16 1 18-1s0-5-3-4"/>'};
+    return '<svg class="ic" viewBox="0 0 32 32">'+(m[cond]||cloud)+'</svg>';
+  }
+  function compass(dirDeg,comp){
+    var a=(dirDeg-90)*Math.PI/180,cx=58,cy=58,r=40;
+    var nx=cx+Math.cos(a)*r,ny=cy+Math.sin(a)*r,tx=cx-Math.cos(a)*20,ty=cy-Math.sin(a)*20;
+    var ticks='';["北","東","南","西"].forEach(function(d,i){var t=(i*90-90)*Math.PI/180;var x=cx+Math.cos(t)*50,y=cy+Math.sin(t)*50;ticks+='<text class="txt" x="'+x.toFixed(1)+'" y="'+(y+3).toFixed(1)+'" text-anchor="middle">'+d+'</text>';});
+    return '<svg class="gsvg" viewBox="0 0 116 116"><circle class="dim" cx="58" cy="58" r="46"/>'+ticks+
+      '<line class="acc" x1="'+tx.toFixed(1)+'" y1="'+ty.toFixed(1)+'" x2="'+nx.toFixed(1)+'" y2="'+ny.toFixed(1)+'" stroke-width="1.6"/>'+
+      '<circle class="fillacc" cx="'+nx.toFixed(1)+'" cy="'+ny.toFixed(1)+'" r="3.4"/><circle class="dim" cx="58" cy="58" r="2"/></svg>';
+  }
+  function sunarc(hour,sr,ss){
+    var p=Math.max(0,Math.min(1,(hour-sr)/(ss-sr))),cx=58,cy=80,r=44,ang=Math.PI*(1-p);
+    var sx=cx+Math.cos(ang)*r,sy=cy-Math.sin(ang)*r,up=hour>=sr&&hour<=ss;
+    return '<svg class="gsvg" viewBox="0 0 116 98"><path class="dim" d="M14 80 A44 44 0 0 1 102 80"/><line class="dim" x1="8" y1="80" x2="108" y2="80"/>'+
+      (up?'<circle class="acc" cx="'+sx.toFixed(1)+'" cy="'+sy.toFixed(1)+'" r="6" fill="none" stroke-width="1.6"/>':'<circle class="acc" cx="'+sx.toFixed(1)+'" cy="80" r="3" fill="none"/>')+
+      '<text class="txt" x="14" y="92" text-anchor="middle">'+pad(sr)+'</text><text class="txt" x="102" y="92" text-anchor="middle">'+pad(ss)+'</text></svg>';
   }
 
-  function buildTabs(){
-    var t=$("#tabs");t.innerHTML="";
-    LOC.forEach(function(l,i){
-      var b=document.createElement("button");b.className="tab"+(i===state.city?" on":"");
-      b.textContent=l.name;b.onclick=function(){state.city=i;render();};t.appendChild(b);
-    });
-  }
-  function render(){
-    buildTabs();
-    var L=LOC[state.city], c=L.current;
-    app.setAttribute("data-cond",c.cond);app.setAttribute("data-night",L.isNight?"1":"0");
-    $("#mark").innerHTML=icon(c.cond,L.isNight,true);
-    $("#loc").textContent=L.name;$("#reg").textContent=L.region;
-    $("#temp").innerHTML=conv(c.temp)+'<sup>°</sup>';
-    $("#cond").innerHTML='<span class="jp">'+(JP[c.cond]||"")+'</span>　'+c.cond.replace("-"," ");
-    $("#hi").textContent=deg(c.hi);$("#lo").textContent=deg(c.lo);$("#feels").textContent=deg(c.feels);
-    $("#sum").textContent=c.summary;
-    $("#hum").innerHTML=c.humidity+'<span>%</span>';$("#wind").innerHTML=c.wind+'<span> km/h</span>';$("#time").textContent=c.localtime;
-    var H=$("#hours");H.innerHTML="";var show=L.hourly.slice(0,24);
-    show.forEach(function(h){
-      var d=document.createElement("div");d.className="hour";
-      d.innerHTML='<div class="ht">'+h.t.slice(0,2)+'</div><div class="hi">'+icon(h.cond,h.night)+'</div><div class="hv">'+conv(h.temp)+'</div><div class="hp">'+(h.pop>=20?h.pop+'%':'')+'</div>';
-      H.appendChild(d);
-    });
-    $("#hRange").textContent=show[0].t+" – "+show[23].t;
-    var wk=$("#week");wk.innerHTML="";
-    var his=L.daily.map(function(d){return d.hi}),los=L.daily.map(function(d){return d.lo});
-    var wmin=Math.min.apply(0,los),wmax=Math.max.apply(0,his),span=(wmax-wmin)||1;
-    L.daily.forEach(function(d){
-      var left=((d.lo-wmin)/span)*100,width=((d.hi-d.lo)/span)*100;
-      var row=document.createElement("div");row.className="day";
-      row.innerHTML='<div class="dn">'+d.day+'</div><div class="di">'+icon(d.cond,false)+'</div>'+
-        '<div class="rng"><i style="left:'+left+'%;width:'+Math.max(width,6)+'%"></i></div>'+
-        '<div class="dt"><span>'+deg(d.lo)+'</span>　'+deg(d.hi)+'</div>';
-      wk.appendChild(row);
-    });
-    buildFx(c.cond);
+  function activeHourObj(){var l=L();return state.hour==null?l.hourly[l.current.hour]:l.hourly[state.hour];}
+  function buildTabs(){var t=$("#tabs");t.innerHTML="";LOC.forEach(function(l,i){var b=document.createElement("button");b.className="tab"+(i===state.city?" on":"");b.textContent=l.name;b.onclick=function(){state.city=i;state.hour=null;state.openDay=-1;render();};t.appendChild(b);});}
+  function applySky(o){
+    app.setAttribute("data-cond",o.cond);app.setAttribute("data-tod",o.tod);
+    var l=L(),sr=l.current.sunriseH,ss=l.current.sunsetH,clear=(o.cond==="clear"||o.cond==="partly-cloudy");
+    var sun=$("#sun"),hour=state.hour==null?l.current.hour:state.hour;
+    if(o.tod==="night"){app.setAttribute("data-sun",clear?"1":"0");app.setAttribute("data-moon",clear?"1":"0");if(clear){sun.style.left="68%";sun.style.top="12%";}}
+    else if(clear){app.setAttribute("data-sun","1");app.setAttribute("data-moon","0");var p=Math.max(0,Math.min(1,(hour-sr)/(ss-sr)));sun.style.left=(10+p*72)+"%";sun.style.top=(34-Math.sin(p*Math.PI)*22)+"%";}
+    else{app.setAttribute("data-sun","0");app.setAttribute("data-moon","0");}
   }
   function buildFx(cond){
-    fx.innerHTML="";var i,e;
-    if(cond==="rain"||cond==="drizzle"||cond==="thunderstorm"){
-      var n=cond==="drizzle"?22:40;
-      for(i=0;i<n;i++){e=document.createElement("div");e.className="ln";
-        e.style.left=(Math.random()*100)+"%";e.style.animationDuration=(0.9+Math.random()*0.7)+"s";
-        e.style.animationDelay=(-Math.random()*1.6)+"s";e.style.height=(40+Math.random()*30)+"px";e.style.opacity=(0.3+Math.random()*0.4);fx.appendChild(e);}
-    }else if(cond==="snow"){
-      for(i=0;i<34;i++){e=document.createElement("div");e.className="sp";
-        e.style.left=(Math.random()*100)+"%";e.style.animationDuration=(6+Math.random()*6)+"s";
-        e.style.animationDelay=(-Math.random()*8)+"s";e.style.opacity=(0.3+Math.random()*0.4);fx.appendChild(e);}
-    }
+    var fx=$("#fx");fx.innerHTML="";var i,e;
+    if(cond==="rain"||cond==="drizzle"||cond==="thunderstorm"){var n=cond==="drizzle"?22:40;for(i=0;i<n;i++){e=document.createElement("div");e.className="ln";e.style.left=(Math.random()*100)+"%";e.style.animationDuration=(0.9+Math.random()*0.7)+"s";e.style.animationDelay=(-Math.random()*1.6)+"s";e.style.height=(40+Math.random()*30)+"px";e.style.opacity=(0.3+Math.random()*0.4);fx.appendChild(e);}}
+    else if(cond==="snow"){for(i=0;i<34;i++){e=document.createElement("div");e.className="sp";e.style.left=(Math.random()*100)+"%";e.style.animationDuration=(6+Math.random()*6)+"s";e.style.animationDelay=(-Math.random()*8)+"s";e.style.opacity=(0.3+Math.random()*0.4);fx.appendChild(e);}}
   }
+
+  function render(){
+    buildTabs();
+    var l=L(),c=l.current,o=activeHourObj(),isNow=state.hour==null;
+    var temp=isNow?c.temp:o.temp,cond=isNow?c.cond:o.cond;
+    applySky({cond:cond,tod:o.tod});
+    $("#mark").innerHTML=icon(cond,o.night);
+    $("#loc").textContent=l.name;$("#reg").textContent=l.region;
+    $("#view").innerHTML=isNow?'● 現在  now · '+c.localtime:'時刻 '+o.t+' &nbsp; <b id="nowBtn">↻ 現在</b>';
+    if(!isNow){$("#nowBtn").onclick=function(){state.hour=null;render();};}
+    $("#temp").innerHTML=conv(temp)+'<sup>°</sup>';
+    $("#cond").innerHTML='<span class="jp">'+(JP[cond]||"")+'</span>　'+cond.replace("-"," ");
+    $("#hi").textContent=deg(c.hi);$("#lo").textContent=deg(c.lo);$("#feels").textContent=deg(c.feels);
+    $("#sum").textContent=c.summary;
+    $("#hum").innerHTML=c.humidity+'<span>%</span>';$("#uv").textContent=c.uv;$("#press").textContent=c.pressure;$("#aqi").textContent=c.aqi;
+    $("#compass").innerHTML=compass(c.windDir,c.windCompass);$("#windV").innerHTML=c.wind+' <span>km/h '+c.windCompass+'</span>';
+    $("#sunarc").innerHTML=sunarc(state.hour==null?c.hour:state.hour,c.sunriseH,c.sunsetH);
+    $("#sunV").innerHTML='<span>'+c.sunrise+' ↑　'+c.sunset+' ↓</span>';
+    var H=$("#hours");H.innerHTML="";var show=l.hourly,sel=state.hour==null?c.hour:state.hour;
+    show.forEach(function(h,i){var d=document.createElement("div");d.className="hour"+(i===sel?" sel":"");d.innerHTML='<div class="ht">'+h.t.slice(0,2)+'</div><div class="hi">'+icon(h.cond,h.night)+'</div><div class="hv">'+conv(h.temp)+'</div><div class="hp">'+(h.pop>=20?h.pop+'%':'')+'</div>';d.onclick=function(){state.hour=(i===c.hour)?null:i;render();};H.appendChild(d);});
+    $("#hRange").textContent=show[0].t+" – "+show[23].t;
+    if(state.hour!=null){var cell=H.children[state.hour];if(cell)cell.scrollIntoView({inline:"center",block:"nearest"});}
+    var wk=$("#week");wk.innerHTML="";
+    var his=l.daily.map(function(d){return d.hi}),los=l.daily.map(function(d){return d.lo});
+    var wmin=Math.min.apply(0,los),wmax=Math.max.apply(0,his),span=(wmax-wmin)||1;
+    l.daily.forEach(function(d,i){
+      var left=((d.lo-wmin)/span)*100,width=((d.hi-d.lo)/span)*100;
+      var row=document.createElement("div");row.className="day"+(i===state.openDay?" open":"");
+      row.innerHTML='<div class="drow"><div class="dn">'+d.day+'</div><div class="di">'+icon(d.cond,false)+'</div>'+
+        '<div class="rng"><i style="left:'+left+'%;width:'+Math.max(width,6)+'%"></i></div>'+
+        '<div class="dt"><span>'+deg(d.lo)+'</span>　'+deg(d.hi)+'</div><div class="chev">▸</div></div>'+
+        '<div class="day-detail"><div class="inner">'+
+          '<div class="c"><div class="k">天 Sky</div><div class="v">'+(JP[d.cond]||"")+'</div></div>'+
+          '<div class="c"><div class="k">雨 Precip</div><div class="v">'+d.pop+'%</div></div>'+
+          '<div class="c"><div class="k">較差 Range</div><div class="v">'+conv(d.hi-d.lo)+'°</div></div>'+
+        '</div></div>';
+      row.querySelector(".drow").onclick=function(){state.openDay=(i===state.openDay)?-1:i;render();};
+      wk.appendChild(row);
+    });
+    buildFx(cond);
+  }
+
+  var hoursEl=$("#hours"),dragging=false;
+  function hourFromX(x){var cells=hoursEl.children;for(var i=0;i<cells.length;i++){if(x<cells[i].getBoundingClientRect().right)return i;}return cells.length-1;}
+  hoursEl.addEventListener("pointerdown",function(e){dragging=true;var i=hourFromX(e.clientX);if(i!=null){state.hour=i;render();}});
+  window.addEventListener("pointermove",function(e){if(!dragging)return;var r=hoursEl.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right)return;var i=hourFromX(e.clientX);if(i!=null&&i!==state.hour){state.hour=i;render();}});
+  window.addEventListener("pointerup",function(){dragging=false;});
+  var sx=0,sy=0,tracking=false;
+  app.addEventListener("touchstart",function(e){if(e.touches.length!==1){tracking=false;return;}sx=e.touches[0].clientX;sy=e.touches[0].clientY;tracking=true;},{passive:true});
+  app.addEventListener("touchend",function(e){if(!tracking)return;tracking=false;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.4)return;state.city=(state.city+(dx<0?1:LOC.length-1))%LOC.length;state.hour=null;state.openDay=-1;render();},{passive:true});
+  window.addEventListener("keydown",function(e){if(e.key==="ArrowRight"){state.city=(state.city+1)%LOC.length;state.hour=null;render();}if(e.key==="ArrowLeft"){state.city=(state.city+LOC.length-1)%LOC.length;state.hour=null;render();}});
   $("#uC").onclick=function(){state.unit="C";this.classList.add("on");$("#uF").classList.remove("on");render();};
   $("#uF").onclick=function(){state.unit="F";this.classList.add("on");$("#uC").classList.remove("on");render();};
   render();
